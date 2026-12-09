@@ -1,0 +1,251 @@
+@import url("https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans:
+    "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --font-script: "Alex Brush", cursive;
+
+  --color-cream: #f7f1e9;
+  --color-cream-light: #fdfbf7;
+  --color-cream-pure: #fffdfc;
+  --color-blush: #e9bfc0;
+  --color-blush-light: #f7e7e7;
+  --color-rose: #c7797b;
+  --color-rose-dark: #a95d60;
+  --color-berry: #713c4c;
+  --color-berry-dark: #4a232e;
+  --color-mocha: #705246;
+  --color-espresso: #30231f;
+  --color-espresso-dark: #1f1512;
+  --color-terracotta: #c9795d;
+  --color-butter: #e9d7a8;
+  --color-butter-light: #f7efcf;
+}
+
+@layer base {
+  html {
+    background-color: #f7f1e9;
+    color: #713c4c;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background-color: #e9bfc0;
+    color: #30231f;
+  }
+
+  /* Refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f7f1e9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c7797b;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #713c4c;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-script {
+    font-family: var(--font-script);
+  }
+  .font-mono-meta {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+
+  /* Signature Frosted Glass Navigation (Translucent, Non-Opaque) */
+  .glass-atelier {
+    background: rgba(255, 253, 250, 0.68);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      0 8px 32px -4px rgba(113, 60, 76, 0.05),
+      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .glass-atelier-scrolled {
+    background: rgba(255, 253, 250, 0.82);
+    backdrop-filter: blur(26px) saturate(160%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    border: 1px solid rgba(233, 191, 192, 0.35);
+    box-shadow:
+      0 12px 36px -6px rgba(113, 60, 76, 0.08),
+      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .glass-mega {
+    background: rgba(255, 253, 250, 0.92);
+    backdrop-filter: blur(28px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+    border: 1px solid rgba(233, 191, 192, 0.4);
+    box-shadow:
+      0 24px 60px -12px rgba(48, 35, 31, 0.16),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .glass-dark {
+    background: rgba(48, 35, 31, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(233, 191, 192, 0.18);
+  }
+
+  .glass-pill {
+    background: rgba(255, 253, 250, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(113, 60, 76, 0.12);
+  }
+
+  /* Subtle paper grain texture simulation */
+  .bg-grain {
+    background-image: radial-gradient(#713c4c 0.45px, transparent 0.45px);
+    background-size: 24px 24px;
+    background-position: 0 0;
+  }
+
+  /* Editorial image frame shimmer & shadow */
+  .atelier-shadow {
+    box-shadow:
+      0 20px 40px -15px rgba(48, 35, 31, 0.1),
+      0 0 0 1px rgba(113, 60, 76, 0.06);
+  }
+
+  .atelier-shadow-lg {
+    box-shadow:
+      0 28px 60px -18px rgba(48, 35, 31, 0.15),
+      0 0 0 1px rgba(113, 60, 76, 0.08);
+  }
+}
+
+@keyframes ribbonFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+
+@keyframes sealPulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.03) rotate(2deg);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bloomOpen {
+  0% {
+    transform: scale(0.1) rotate(-45deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bloomClose {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.1) rotate(-10deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0) rotate(60deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cartBounce {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.22) rotate(-6deg);
+  }
+  50% {
+    transform: scale(0.92) rotate(4deg);
+  }
+  75% {
+    transform: scale(1.08) rotate(-2deg);
+  }
+}
+
+.animate-ribbon {
+  animation: ribbonFloat 6s ease-in-out infinite;
+}
+
+.animate-seal {
+  animation: sealPulse 7s ease-in-out infinite;
+}
+
+.animate-cart-bounce {
+  animation: cartBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-ribbon,
+  .animate-seal,
+  .animate-marquee {
+    animation: none !important;
+  }
+}

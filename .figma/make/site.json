@@ -1,0 +1,10 @@
+{
+  "description": "Discover and shop personalized gifts for every occasion, explore curated collections, find the perfect present, and request custom creations from Oakville’s creative gifting boutique.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
